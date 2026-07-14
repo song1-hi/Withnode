@@ -1,0 +1,83 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}오늘의 청년{% endblock %}</title>
+    <!-- 부트스트랩 CSS 불러오기 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 폰트 추가 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <!-- 커스텀 색상·스타일 -->
+    <style>
+        :root {
+            --cloud-white: #F7FAFC;
+            --sky-light: #DCEEF5;
+            --sea-mid: #4A93AC;
+            --sea-deep: #1B4965;
+            --ink: #16232E;
+            --sunrise: #F2966B;
+        }
+        body {
+            background-color: var(--cloud-white);
+            color: var(--ink);
+            font-family: 'Pretendard', -apple-system, sans-serif;
+        }
+        .navbar.bg-primary {
+            background-color: var(--sea-deep) !important;
+        }
+        .btn-primary {
+            background-color: var(--sea-mid);
+            border-color: var(--sea-mid);
+        }
+        .btn-primary:hover {
+            background-color: var(--sea-deep);
+            border-color: var(--sea-deep);
+        }
+        .text-mono {
+            font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 0.03em;
+        }
+        .card {
+            border: none;
+            border-radius: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 상단 메뉴바 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">위드노드</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/news/">청년 뉴스</a>
+                <a class="nav-link" href="/crew/apply/">크루 지원</a>
+                <a class="nav-link" href="/clubs/">크루 목록</a>
+                <a class="nav-link" href="/links/">유튜브·방탈출</a>
+                <a class="nav-link" href="/community/">커뮤니티</a>
+                <a class="nav-link" href="/shop/">상품</a>
+                <a class="nav-link" href="/counseling/">상담</a>
+                {% if user.is_authenticated %}
+                    <span class="navbar-text text-white mx-2">{{user.username}}님</span>
+                    <form method="post" action="/accounts/logout/" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-light">로그아웃</button>
+                    </form>
+                {% else %}
+                    <a class="nav-link" href="/accounts/login/">로그인</a>
+                    <a class="nav-link" href="/accounts/signup">회원가입</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- 페이지 내용 -->
+    <div class="container my-4">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

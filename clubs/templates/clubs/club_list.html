@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div style="margin: -1rem -12px 2rem; padding: 2rem 1rem;
+                background: var(--sky-light); text-align:center;">
+        <p class="text-mono small mb-1" style="color: var(--sea-deep);">CREW</p>
+        <h1 class="fw-bold mb-0" style="color: var(--sea-deep);">크루 목록</h1>
+    </div>
+    <h1 class="mb-4">크루 목록</h1>
+    {% for post in posts %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text">{{ post.content }}</p>
+                {% if post.link %}
+                    <a href="{{ post.link }}" class="btn btn-sm btn-outline-primary">자세히 보기</a>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">아직 시작되지 않은 새로운 인연을 기다리고 있어요.</p>
+    {% endfor %}
+{% endblock %}

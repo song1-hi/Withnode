@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div style="margin: -1rem -12px 2rem; padding: 2rem 1rem;
+                background: var(--sky-light); text-align:center;">
+        <p class="text-mono small mb-1" style="color: var(--sea-deep);">NEWS</p>
+        <h1 class="fw-bold mb-0" style="color: var(--sea-deep);">오늘의 청년 뉴스</h1>
+    </div>
+    <h1 class="mb-4">오늘의 청년 뉴스</h1>
+    {% for post in posts %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text">{{ post.content }}</p>
+                {% if post.link %}
+                    <a href="{{ post.link }}" class="btn btn-sm btn-outline-primary">원문 보기</a>
+                {% endif %}
+                <div class="text-muted mt-2"><small>{{ post.created_at }}</small></div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">아직 소식이 도착하지 않았어요. 곧 새로운 뉴스로 찾아올게요.</p>
+    {% endfor %}
+{% endblock %}

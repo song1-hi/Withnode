@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}유튜브 · 방탈출{% endblock %}
+
+{% block content %}
+    <div style="margin: -1rem -12px 2rem; padding: 2rem 1rem;
+                background: var(--sky-light); text-align:center;">
+        <p class="text-mono small mb-1" style="color: var(--sea-deep);">YOutube · Escape</p>
+        <h1 class="fw-bold mb-0" style="color: var(--sea-deep);">유튜브 · 방탈출</h1>
+    </div>
+    <h1 class="mb-4">유튜브 채널</h1>
+    <div class="row g-4 mb-5">
+        {% for link in youtube_links %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ link.title }}</h5>
+                        <p class="card-text">{{ link.description }}</p>
+                        <a href="{{ link.url }}" target="_blank" class="btn btn-primary">채널 보러 가기</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">아직 등록된 채널이 없습니다.</p>
+        {% endfor %}
+    </div>
+
+    <h1 class="mb-4">방탈출 게임</h1>
+    <div class="row g-4">
+        {% for link in escape_links %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ link.title }}</h5>
+                        <p class="card-text">{{ link.description }}</p>
+                        <a href="{{ link.url }}" target="_blank" class="btn btn-primary">게임 하러 가기</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">곧 채워질 자리에요.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

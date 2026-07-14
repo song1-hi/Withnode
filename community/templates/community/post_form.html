@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}글쓰기{% endblock %}
+{% block content %}
+    <div style="margin: -1rem -12px 2rem; padding: 2rem 1rem;
+                background: var(--sky-light); text-align:center;">
+        <p class="text-mono small mb-1" style="color: var(--sea-deep);">COMMUNITY</p>
+        <h1 class="fw-bold mb-0" style="color: var(--sea-deep);">커뮤니티</h1>
+    </div>
+    <h1 class="mb-4">글쓰기</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">등록</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}상담 전문가{% endblock %}
+{% block content %}
+    <div style="margin: -1rem -12px 2rem; padding: 2rem 1rem;
+                background: var(--sky-light); text-align:center;">
+        <p class="text-mono small mb-1" style="color: var(--sea-deep);">COUNSELING</p>
+        <h1 class="fw-bold mb-0" style="color: var(--sea-deep);">상담 전문가</h1>
+    </div>
+
+    <div class="d-flex justify-content-end mb-4">
+        <a href="/counseling/apply/" class="btn btn-primary">상담 신청하기</a>
+    </div>
+
+    <div class="row g-4">
+        {% for expert in experts %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center">
+                    {% if expert.photo %}
+                        <img src="{{ expert.photo.url }}" class="mx-auto mt-3 rounded-circle"
+                             style="width:100px; height:100px; object-fit:cover;" alt="{{ expert.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ expert.name }}</h5>
+                        <p class="text-mono small" style="color: var(--sea-mid);">{{ expert.specialty }}</p>
+                        <p class="card-text text-muted">{{ expert.bio }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">아직 등록된 전문가가 없습니다.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
