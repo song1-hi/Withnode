@@ -18,9 +18,23 @@ def post_list(request):
 def post_detail(request, post_id):
     post = get_object_or_404(Post, id=post_id)
     comment_form = CommentForm()
+    liked = False
+    if request.user.is_authenticated:
+        liked = Like.objects.filter(post=post, user=request.user).exists()
+
+    # 글쓴이 본인에게만 좋아요 정보 공개
+    like_count = None
+    likers = None
+    if request.user.is_authenticated and request.user == post.author:
+        like_count = post.likes.count()
+        likers = post.likes.select_related('user')
+
     return render(request, 'community/post_detail.html', {
         'post': post,
         'comment_form': comment_form,
+        'liked': liked,
+        'like_count': like_count,
+        'likers': likers,
     })
 
 @login_required
@@ -51,15 +65,3 @@ def comment_create(request, post_id):
                 'comment_form': form,
             })
     return redirect('post_detail', post_id=post.id)
-
-def post_detail(request, post_id):
-    post = get_object_or_404(Post, id=post_id)
-    comment_form = CommentForm()
-    liked = False
-    if request.user.is_authenticated:
-        liked = Like.objects.filter(post=post, user=request.user).exists()
-    return render(request, 'community/post_detail.html', {
-        'post': post,
-        'comment_form': comment_form,
-        'liked': liked,
-    })

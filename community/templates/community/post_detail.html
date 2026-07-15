@@ -22,7 +22,19 @@
             {% else %}
                 <button type="submit" class="btn btn-outline-danger btn-sm">♡ 좋아요</button>
             {% endif %}
+            
         </form>
+    {% endif %}
+
+    {% if like_count is not None %}
+        <div class="mt-2 text-muted small">
+            <strong>좋아요 {{ like_count }}개</strong>
+            {% if likers %}
+                <span>
+                    ({% for like in likers %}{{ like.user.username }}{% if not forloop.last %}, {% endif %}{% endfor %})
+                </span>
+            {% endif %}
+        </div>
     {% endif %}
 
         <hr>
